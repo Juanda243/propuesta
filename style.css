@@ -1,0 +1,420 @@
+/* =======================================================
+   RESET
+======================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:#020611;
+    color:white;
+
+}
+
+/* =======================================================
+   CANVAS
+======================================================= */
+
+#stars{
+
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+
+}
+
+/* =======================================================
+   PARTÍCULAS
+======================================================= */
+
+#particles{
+
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:2;
+
+}
+
+/* =======================================================
+   INTRO
+======================================================= */
+
+#intro{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#000;
+
+    z-index:100;
+
+}
+
+.intro-content{
+
+    text-align:center;
+    width:min(90%,750px);
+
+}
+
+#hello{
+
+    font-family:'Great Vibes',cursive;
+    font-size:85px;
+    margin-bottom:35px;
+    opacity:0;
+
+}
+
+#text{
+
+    font-size:22px;
+    line-height:40px;
+
+    min-height:120px;
+
+    color:#ececec;
+
+    margin-bottom:45px;
+
+}
+
+#start{
+
+    padding:18px 50px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    background:linear-gradient(135deg,#ff4d8d,#ff7096);
+
+    color:white;
+
+    font-size:18px;
+
+    transition:.35s;
+
+    opacity:0;
+
+}
+
+#start:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 35px rgba(255,90,150,.6);
+
+}
+
+/* =======================================================
+   ESCENA
+======================================================= */
+
+#scene{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top,#19386f 0%,#09162f 40%,#020611 100%);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:5;
+
+}
+
+/* =======================================================
+   LUNA
+======================================================= */
+
+.moon{
+
+    position:absolute;
+
+    width:140px;
+    height:140px;
+
+    top:60px;
+    right:70px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+    0 0 25px white,
+    0 0 60px rgba(255,255,255,.9),
+    0 0 120px rgba(255,255,255,.45);
+
+    animation:moon 6s ease-in-out infinite;
+
+}
+
+@keyframes moon{
+
+0%,100%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+}
+
+/* =======================================================
+   DEGRADADO
+======================================================= */
+
+.gradient{
+
+    position:absolute;
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at center,
+    transparent,
+    rgba(0,0,0,.18),
+    rgba(0,0,0,.55));
+
+}
+
+/* =======================================================
+   MONTAÑAS
+======================================================= */
+
+.mountains{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+    height:270px;
+
+    background:#06101d;
+
+    clip-path:polygon(
+    0% 100%,
+    5% 84%,
+    15% 92%,
+    24% 68%,
+    34% 88%,
+    45% 54%,
+    57% 92%,
+    69% 60%,
+    82% 88%,
+    93% 67%,
+    100% 100%
+    );
+
+}
+
+/* =======================================================
+   OSCURECER BORDES
+======================================================= */
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.15),
+    transparent 40%,
+    rgba(0,0,0,.45));
+
+}
+
+/* =======================================================
+   CONTENIDO
+======================================================= */
+
+.content{
+
+    position:relative;
+
+    z-index:10;
+
+    width:min(90%,900px);
+
+    text-align:center;
+
+}
+
+.content h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:72px;
+
+    line-height:95px;
+
+    margin-bottom:35px;
+
+    text-shadow:0 0 20px rgba(255,255,255,.3);
+
+}
+
+.content p{
+
+    font-size:22px;
+
+    line-height:42px;
+
+    color:#e9e9e9;
+
+    margin-bottom:55px;
+
+}
+
+#continue{
+
+    padding:18px 55px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    color:white;
+
+    background:linear-gradient(135deg,#ff4d8d,#ff7096);
+
+    transition:.35s;
+
+}
+
+#continue:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 40px rgba(255,90,150,.6);
+
+}
+
+/* =======================================================
+   RESPONSIVE
+======================================================= */
+
+@media(max-width:900px){
+
+#hello{
+
+font-size:65px;
+
+}
+
+#text{
+
+font-size:18px;
+line-height:34px;
+
+}
+
+.content h1{
+
+font-size:48px;
+line-height:65px;
+
+}
+
+.content p{
+
+font-size:18px;
+line-height:32px;
+
+}
+
+.moon{
+
+width:90px;
+height:90px;
+
+top:30px;
+right:25px;
+
+}
+
+#start,
+#continue{
+
+font-size:16px;
+padding:15px 35px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.content h1{
+
+font-size:38px;
+
+line-height:50px;
+
+}
+
+.content p{
+
+font-size:16px;
+
+line-height:28px;
+
+}
+
+#hello{
+
+font-size:52px;
+
+}
+
+#text{
+
+font-size:16px;
+
+}
+
+.mountains{
+
+height:180px;
+
+}
+
+}

@@ -1,0 +1,552 @@
+/* =====================================
+   RESET
+===================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+
+    width:100%;
+    height:100%;
+    overflow:hidden;
+
+    font-family:'Poppins',sans-serif;
+
+    background:#020611;
+
+    color:white;
+
+}
+
+
+/* =====================================
+   ESTRELLAS
+===================================== */
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    z-index:1;
+
+}
+
+
+/* =====================================
+   CIELO
+===================================== */
+
+.sky{
+
+    position:relative;
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:
+
+    radial-gradient(circle at top,#182d5a,#070d20 55%,#020611);
+
+}
+
+
+
+/* =====================================
+   LUNA
+===================================== */
+
+.moon{
+
+    position:absolute;
+
+    top:60px;
+    right:90px;
+
+
+    width:130px;
+    height:130px;
+
+
+    border-radius:50%;
+
+
+    background:#fff;
+
+
+    box-shadow:
+
+    0 0 20px #fff,
+    0 0 60px rgba(255,255,255,.8),
+    0 0 120px rgba(255,255,255,.4);
+
+
+    animation:luna 5s infinite ease-in-out;
+
+}
+
+
+@keyframes luna{
+
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+
+}
+
+
+
+/* =====================================
+   CONTENIDO
+===================================== */
+
+
+.content{
+
+    position:relative;
+
+    z-index:10;
+
+    width:90%;
+
+    max-width:1200px;
+
+    text-align:center;
+
+}
+
+
+
+/* =====================================
+   TITULO
+===================================== */
+
+
+.content h1{
+
+
+    font-family:'Great Vibes',cursive;
+
+
+    font-size:80px;
+
+
+    font-weight:400;
+
+
+    margin-bottom:30px;
+
+
+    text-shadow:
+
+    0 0 20px rgba(255,255,255,.3);
+
+
+}
+
+
+
+#phrase{
+
+
+    font-size:22px;
+
+
+    min-height:50px;
+
+
+    color:#e8e8e8;
+
+
+    margin-bottom:60px;
+
+
+}
+
+
+
+/* =====================================
+   CIUDADES
+===================================== */
+
+
+.cities{
+
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+
+    gap:40px;
+
+
+}
+
+
+
+.city{
+
+
+    width:220px;
+
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+
+}
+
+
+
+.city h2{
+
+
+    margin-top:20px;
+
+
+    font-size:28px;
+
+
+}
+
+
+
+.city span{
+
+
+    margin-top:10px;
+
+
+    color:#cbd5ff;
+
+
+    font-size:15px;
+
+
+}
+
+
+
+/* =====================================
+   CORAZONES
+===================================== */
+
+
+.heart{
+
+
+    width:65px;
+
+    height:65px;
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    font-size:40px;
+
+
+    animation:latido 1.8s infinite;
+
+
+    filter:
+
+    drop-shadow(0 0 15px #ff4d88);
+
+
+}
+
+
+
+@keyframes latido{
+
+
+0%,100%{
+
+transform:scale(1);
+
+}
+
+
+50%{
+
+transform:scale(1.18);
+
+}
+
+
+}
+
+
+
+/* =====================================
+   CAMINO
+===================================== */
+
+
+.road{
+
+
+    position:relative;
+
+
+    width:450px;
+
+    height:200px;
+
+
+}
+
+
+
+.road svg{
+
+
+    width:100%;
+
+    height:100%;
+
+
+}
+
+
+
+#lovePath{
+
+
+    stroke-dasharray:10;
+
+}
+
+
+
+/* =====================================
+   CORAZON VIAJERO
+===================================== */
+
+
+#travelHeart{
+
+
+    position:absolute;
+
+
+    left:20px;
+
+    top:130px;
+
+
+    font-size:38px;
+
+
+    filter:
+
+    drop-shadow(0 0 15px #ff4d88);
+
+
+    z-index:20;
+
+
+}
+
+
+
+/* =====================================
+   BOTON
+===================================== */
+
+
+#continue{
+
+
+    margin-top:70px;
+
+
+    padding:18px 45px;
+
+
+    border:none;
+
+
+    border-radius:50px;
+
+
+    cursor:pointer;
+
+
+    color:white;
+
+
+    font-size:18px;
+
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #ff4d88,
+    #ff8fa3
+    );
+
+
+    transition:.4s;
+
+
+}
+
+
+
+#continue:hover{
+
+
+    transform:scale(1.08);
+
+
+    box-shadow:
+
+    0 0 40px rgba(255,80,140,.7);
+
+
+}
+
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+
+@media(max-width:900px){
+
+
+.content h1{
+
+font-size:55px;
+
+}
+
+
+.cities{
+
+
+flex-direction:column;
+
+gap:20px;
+
+
+}
+
+
+.road{
+
+
+width:300px;
+
+height:120px;
+
+
+}
+
+
+
+#travelHeart{
+
+
+top:70px;
+
+
+}
+
+
+.moon{
+
+
+width:90px;
+
+height:90px;
+
+right:25px;
+
+top:25px;
+
+
+}
+
+
+
+}
+
+
+@media(max-width:600px){
+
+
+.content h1{
+
+
+font-size:42px;
+
+
+}
+
+
+
+#phrase{
+
+
+font-size:17px;
+
+
+}
+
+
+
+.city h2{
+
+
+font-size:22px;
+
+
+}
+
+
+.road{
+
+
+width:260px;
+
+
+}
+
+
+
+}

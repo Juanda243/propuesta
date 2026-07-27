@@ -1,0 +1,501 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html,body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    radial-gradient(circle at top,#26345f,#080d1d 60%,#02040b);
+
+    color:white;
+
+}
+
+
+
+/* ESTRELLAS */
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    z-index:1;
+
+}
+
+
+
+/* CONTENEDOR */
+
+.container{
+
+    position:relative;
+
+    z-index:5;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+
+
+/* TITULO */
+
+.container h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:75px;
+
+    font-weight:400;
+
+    margin-bottom:50px;
+
+    text-shadow:
+    0 0 25px rgba(255,255,255,.4);
+
+}
+
+
+
+/* SOBRE */
+
+.envelope{
+
+    position:relative;
+
+    width:360px;
+
+    height:240px;
+
+    cursor:pointer;
+
+    transition:1s;
+
+}
+
+
+
+/* PARTE INFERIOR */
+
+.bottom{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #d94f79,
+    #ff8fab
+    );
+
+    border-radius:12px;
+
+    box-shadow:
+
+    0 20px 50px rgba(0,0,0,.5);
+
+}
+
+
+
+/* TAPA */
+
+.top{
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+
+    width:0;
+
+    height:0;
+
+
+    border-left:180px solid transparent;
+
+    border-right:180px solid transparent;
+
+    border-top:130px solid #ffb3c6;
+
+
+    transform-origin:top;
+
+    transition:1s;
+
+    z-index:3;
+
+}
+
+
+
+/* HOJA DENTRO DEL SOBRE */
+
+.paper{
+
+    position:absolute;
+
+
+    left:25px;
+
+    bottom:15px;
+
+
+    width:310px;
+
+    height:210px;
+
+
+    background:#fffaf4;
+
+
+    color:#444;
+
+
+    border-radius:8px;
+
+
+    padding:25px;
+
+
+    overflow:hidden;
+
+
+    z-index:4;
+
+
+    box-shadow:
+
+    0 10px 30px rgba(0,0,0,.3);
+
+
+    transition:1.5s;
+
+
+}
+
+
+
+.paper h2{
+
+    font-family:'Great Vibes',cursive;
+
+    color:#e75480;
+
+    font-size:42px;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.paper p{
+
+    font-size:15px;
+
+    line-height:25px;
+
+    text-align:left;
+
+    white-space:pre-line;
+
+}
+
+
+
+/* SOBRE DESAPARECIENDO */
+
+.envelope.open{
+
+    animation:fadeEnvelope 1s forwards;
+
+}
+
+
+
+@keyframes fadeEnvelope{
+
+
+0%{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+
+100%{
+
+opacity:0;
+
+transform:scale(.75);
+
+}
+
+
+}
+
+
+
+/* HOJA YA LIBRE */
+
+.paper.active{
+
+    position:fixed;
+
+
+    top:45%;
+
+    left:50%;
+
+
+    transform:
+    translate(-50%,-50%);
+
+
+    width:min(90%,520px);
+
+
+    height:520px;
+
+
+    padding:45px;
+
+
+    z-index:50;
+
+
+    opacity:1;
+
+
+    animation:showLetter 1s ease;
+
+}
+
+
+
+@keyframes showLetter{
+
+
+from{
+
+opacity:0;
+
+transform:
+translate(-50%,-35%)
+scale(.7);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:
+translate(-50%,-50%)
+scale(1);
+
+}
+
+
+}
+
+
+
+/* TEXTO DEL CLICK */
+
+.click{
+
+    margin-top:70px;
+
+    color:#ffd6e0;
+
+    animation:pulse 2s infinite;
+
+}
+
+
+
+@keyframes pulse{
+
+50%{
+
+opacity:.4;
+
+}
+
+}
+
+
+
+/* BOTÓN */
+
+#continue{
+
+    position:fixed;
+
+    bottom:40px;
+
+    left:50%;
+
+    transform:translateX(-50%) translateY(30px);
+
+
+    padding:17px 50px;
+
+
+    border:none;
+
+    border-radius:50px;
+
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #ff4d88,
+    #ff8fab
+    );
+
+
+    color:white;
+
+
+    font-size:18px;
+
+
+    cursor:pointer;
+
+
+    opacity:0;
+
+    visibility:hidden;
+
+
+    z-index:100;
+
+
+    transition:.8s;
+
+}
+
+
+
+#continue.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+
+    transform:
+    translateX(-50%)
+    translateY(0);
+
+
+    box-shadow:
+
+    0 0 30px rgba(255,80,140,.6);
+
+}
+
+
+
+#continue:hover{
+
+    transform:
+    translateX(-50%)
+    scale(1.08);
+
+}
+
+
+
+/* CELULAR */
+
+@media(max-width:600px){
+
+
+.container h1{
+
+    font-size:50px;
+
+}
+
+
+.envelope{
+
+    width:290px;
+
+    height:190px;
+
+}
+
+
+.top{
+
+    border-left-width:145px;
+
+    border-right-width:145px;
+
+    border-top-width:100px;
+
+}
+
+
+
+.paper.active{
+
+    width:90%;
+
+    height:470px;
+
+    padding:30px;
+
+}
+
+
+
+.paper p{
+
+    font-size:13px;
+
+}
+
+
+}
